@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a quote | Klutch Insurance</title>
+<meta name="description" content="Ask Klutch Insurance for a Florida for-hire vehicle insurance quote, direct from the insurer.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/klutch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><img src="assets/klutch-logo.png" alt="Klutch Insurance" width="200" height="60"></a>
+  <nav>
+    <a href='index.html#coverage'>Coverage</a>
+    <a href='index.html#how'>How it works</a>
+    <a href='index.html#about'>About</a>
+    <a href='governance.html'>Governance</a>
+    
+    <a class="btn small" href="quote.html">Get a quote</a>
+  </nav>
+</div></header>
+
+<section class="phead"><div class="wrap"><p class="eyebrow">Get a quote</p><h1>Tell us about your vehicles</h1>
+<p class="lede">It goes straight to Klutch.</p></div></section>
+<section><div class="wrap narrow">
+  <form data-preview>
+    <div class="row"><label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Business name, if you have one<input name="business" autocomplete="organization"></label></div>
+    <div class="row"><label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label></div>
+    <div class="row"><label>How many vehicles?<input name="vehicles" type="number" min="1" required></label>
+    <label>Florida county where they work<input name="county" required></label></div>
+    <label>Type of work (rideshare, taxi, limo, other)<textarea name="work" rows="4"></textarea></label>
+    <button class="btn" type="submit">Send to Klutch</button>
+    <p class="fmsg" role="status"></p>
+    <p><span class=need>NEEDED: where quote requests should be sent</span></p>
+  </form>
+  <p class="alt">Or call <span class=need>NEEDED: phone number</span>.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <img class="flogo" src="assets/klutch-logo.png" alt="Klutch Insurance" width="170" height="51">
+      <p>Klutch Insurance Company, Inc., a Risk Retention Group<br>NAIC No. 17966 &middot; Home state: Tennessee</p>
+      <p>Sold direct. No agent, no broker.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><span class=need>NEEDED: phone number</span><br><span class=need>NEEDED: email address</span><br><span class=need>NEEDED: mailing address</span></p>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <p><a href="index.html#coverage">Florida coverage</a><br><a href="quote.html">Get a quote</a><br><a href="governance.html">Corporate Governance Standards</a></p>
+    </div>
+  </div>
+  <p class="notice"><b>Notice.</b> Policies are issued by your risk retention group. Your risk retention group may not be subject to all of the insurance laws and regulations of your state. State insurance insolvency guaranty funds are not available for your risk retention group.</p>
+  <p class="copy">&copy; 2026 Klutch Insurance Company, Inc., a Risk Retention Group. All rights reserved.</p>
+</div></footer>
+<div id="pv">Draft. Yellow marks are facts we still need. Nothing here is live yet.</div>
+<script>
+var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) x.target.classList.add('in'); }); }, {threshold: .15});
+var h = document.querySelector('.hero.home'), g = document.querySelector('.glow'), c = document.querySelector('.pcard');
+if (h) h.addEventListener('pointermove', function (ev) {
+  var r = h.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+  g.style.transform = 'translate(' + (ev.clientX - r.left - 320) + 'px,' + (ev.clientY - r.top - 320) + 'px)'; g.style.opacity = 1;
+  c.style.transform = 'rotateY(' + (x * 22 - 8) + 'deg) rotateX(' + (-y * 18 + 6) + 'deg)';
+  c.style.setProperty('--sx', (x + .5) * 100 + '%');
+});
+var nio = new IntersectionObserver(function (es) { es.forEach(function (x) {
+  if (!x.isIntersecting) return; nio.unobserve(x.target);
+  var el = x.target, end = +el.dataset.n, t0 = performance.now();
+  (function step(t) { var k = Math.min(1, (t - t0) / 1100), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+    el.textContent = v.toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); })(t0);
+}); }, {threshold: .6});
+document.querySelectorAll('[data-n]').forEach(function (n) { nio.observe(n); });
+document.querySelectorAll('.rv').forEach(function (n) { io.observe(n); });
+document.querySelectorAll('form[data-preview]').forEach(function (f) {
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    f.querySelector('.fmsg').textContent = 'Draft only: this form is not connected yet, so nothing was sent.';
+    f.querySelectorAll('input[type=password]').forEach(function (i) { i.value = ''; });
+  });
+});
+</script>
+</body>
+</html>
