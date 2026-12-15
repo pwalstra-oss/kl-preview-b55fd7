@@ -1,5 +1,5 @@
-/* Klutch's own colours from the original site: navy #192D47, white, greys #54595F and #7A7A7A. Gold is the one added accent. */
-:root{--navy:#192D47;--navy2:#111f33;--ink:#1d2433;--mut:#54595F;--line:#e2e6ec;--paper:#f6f7f9;--gold:#f2b632;--gold2:#d99c14}
+/* Klutch's own colours from the original site: navy #192D47, white, greys #54595F and #7A7A7A. Light blue #6fb6ff is the one added accent (Peter 12/15: not loving the yellow). */
+:root{--navy:#192D47;--navy2:#111f33;--ink:#1d2433;--mut:#54595F;--line:#e2e6ec;--paper:#f6f7f9;--gold:#6fb6ff;--gold2:#2f6fc4}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:400 17px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
@@ -69,7 +69,7 @@ form{display:grid;gap:18px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 label{display:grid;gap:6px;font-weight:500;font-size:15.5px}
 input,textarea{font:inherit;padding:12px 14px;border:1px solid #c5ccd8;border-radius:8px;width:100%;background:#fff}
-input:focus,textarea:focus{outline:3px solid rgba(242,182,50,.5);border-color:var(--navy)}
+input:focus,textarea:focus{outline:3px solid rgba(111,182,255,.5);border-color:var(--navy)}
 form .btn{justify-self:start}
 .fmsg{margin:0;font-weight:600;color:#a03a00;min-height:1em}
 .alt{margin-top:32px;color:var(--mut)}
@@ -84,8 +84,8 @@ footer h4{color:#fff;font-size:.95rem;margin-bottom:10px}
 .notice{margin-top:32px;padding-top:22px;border-top:1px solid #2c3d5c;font-size:13.5px;max-width:70em}
 .copy{font-size:13px;color:#8291aa;margin:0}
 
-.need{background:#ffe45c;color:#3b2f00;font:600 13px/1.4 Inter,sans-serif;padding:2px 8px;border-radius:4px;white-space:normal;display:inline-block}
-#pv{position:fixed;left:0;right:0;bottom:0;background:#ffe45c;color:#3b2f00;font:600 13.5px Inter,sans-serif;text-align:center;padding:7px 12px;z-index:9}
+.need{background:#fff;color:#a3261f;border:1.5px dashed #d9534f;font:600 13px/1.4 Inter,sans-serif;padding:2px 8px;border-radius:4px;white-space:normal;display:inline-block}
+#pv{position:fixed;left:0;right:0;bottom:0;background:#eef1f5;color:#54595F;border-top:1px solid #d5dae2;font:600 13.5px Inter,sans-serif;text-align:center;padding:7px 12px;z-index:9}
 
 @media (max-width:860px){
   .two,.tgrid,.steps,.fgrid,.row{grid-template-columns:1fr;gap:28px}
@@ -118,7 +118,7 @@ footer h4{color:#fff;font-size:.95rem;margin-bottom:10px}
 .streaks{position:absolute;inset:0;z-index:-1;transform:skewY(-9deg);opacity:.55;pointer-events:none}
 .streaks i{position:absolute;left:-40%;height:2px;width:44%;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);filter:drop-shadow(0 0 8px var(--c));animation:run var(--d) linear infinite;animation-delay:var(--s)}
 @keyframes run{to{transform:translateX(340%)}}
-.glow{position:absolute;left:0;top:0;width:640px;height:640px;border-radius:50%;z-index:-1;opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgba(242,182,50,.2),transparent);transition:opacity .4s,transform .12s ease-out}
+.glow{position:absolute;left:0;top:0;width:640px;height:640px;border-radius:50%;z-index:-1;opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgba(111,182,255,.2),transparent);transition:opacity .4s,transform .12s ease-out}
 .stage{perspective:1100px;display:flex;justify-content:center}
 .pcard{--sx:30%;position:relative;width:100%;max-width:400px;aspect-ratio:1.58;border-radius:22px;padding:26px 28px;color:var(--ink);background:linear-gradient(135deg,#fff 0%,#eef2f8 60%,#dfe6f1 100%);box-shadow:0 50px 90px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.5) inset;transform:rotateY(-8deg) rotateX(6deg);transition:transform .15s ease-out;overflow:hidden;animation:float 6s ease-in-out infinite;display:flex;flex-direction:column}
 @keyframes float{50%{translate:0 -12px}}
@@ -143,8 +143,19 @@ footer h4{color:#fff;font-size:.95rem;margin-bottom:10px}
 .tgrid>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 26px 28px;transition:transform .2s,box-shadow .2s}
 .tgrid>div:hover{transform:translateY(-5px);box-shadow:0 18px 40px -18px rgba(27,45,72,.35)}
 .steps li{transition:transform .2s,box-shadow .2s}.steps li:hover{transform:translateY(-5px);box-shadow:0 18px 40px -18px rgba(27,45,72,.35)}
-.btn{transition:transform .15s,box-shadow .15s,background .15s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(242,182,50,.7)}
+.btn{transition:transform .15s,box-shadow .15s,background .15s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(111,182,255,.7)}
 .close{position:relative;overflow:hidden;background:radial-gradient(60% 120% at 50% 110%,#274268,var(--navy) 60%)}
 .close h2{font-size:clamp(2rem,4.6vw,3.4rem)}
 @media (prefers-reduced-motion:reduce){.streaks i,.tick div,.pcard{animation:none}}
 @media (max-width:860px){.hgrid{grid-template-columns:1fr;gap:44px}.hero.home{padding:64px 0 76px}.pcard{max-width:360px}}
+
+/* no yellow: buttons are white on navy, navy on white */
+.btn{background:#fff;color:var(--navy)!important}
+.btn:hover{background:#fff;box-shadow:0 12px 30px -8px rgba(255,255,255,.45)}
+.top .btn,#how .btn,form .btn,.lbox .btn{background:var(--navy);color:#fff!important}
+.top .btn:hover,#how .btn:hover,form .btn:hover,.lbox .btn:hover{background:#24406a;box-shadow:0 12px 30px -10px rgba(25,45,71,.6)}
+.tick{background:#fff;border-bottom:1px solid var(--line)}
+.tick span{color:var(--navy)}
+.tick span::after{color:var(--gold2);opacity:1}
+.band .eyebrow,#how .eyebrow{color:var(--gold2)}
+.band .grad{color:var(--gold2)}
