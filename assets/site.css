@@ -182,3 +182,5 @@ footer h4{color:#fff;font-size:.95rem;margin-bottom:10px}
 .lang:hover{color:var(--navy)!important}
 @media (max-width:860px){nav a.lang{display:inline-block!important;border:0;padding:0}nav{gap:12px}.btn.small{padding:9px 12px;font-size:14px}.ghost{padding:8px 12px}}
 nav a{white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chips span{font:600 14px Poppins,sans-serif;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:999px;padding:6px 14px}
