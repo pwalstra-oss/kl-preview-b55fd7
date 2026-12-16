@@ -114,6 +114,12 @@ var nio = new IntersectionObserver(function (es) { es.forEach(function (x) {
     el.textContent = v.toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); })(t0);
 }); }, {threshold: .6});
 document.querySelectorAll('[data-n]').forEach(function (n) { nio.observe(n); });
+var chips = document.querySelectorAll('.chips button');
+function pickState(b) {
+  chips.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('.spanel').forEach(function (p) { p.classList.toggle('on', p.dataset.s === b.dataset.s); });
+}
+chips.forEach(function (b) { ['mouseenter', 'focus', 'click'].forEach(function (ev) { b.addEventListener(ev, function () { pickState(b); }); }); });
 var qz = document.getElementById('qzip'), zp = new URLSearchParams(location.search).get('zip');
 if (qz && zp && /^[0-9]{5}$/.test(zp)) qz.value = zp;
 document.querySelectorAll('.rv').forEach(function (n) { io.observe(n); });

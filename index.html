@@ -78,13 +78,14 @@
   <div class="rv">
     <p class="eyebrow">Coverage</p>
     <h2>Now serving <span class="grad">four states.</span></h2>
-    <p class="chips"><span>Florida</span><span>Tennessee</span><span>Maryland</span><span>Texas</span></p>
+    <p class="chips"><button type='button' class='on' data-s='0' aria-pressed='true'>Florida</button><button type='button' class='' data-s='1' aria-pressed='false'>Tennessee</button><button type='button' class='' data-s='2' aria-pressed='false'>Maryland</button><button type='button' class='' data-s='3' aria-pressed='false'>Texas</button></p>
+    <p class="chint">Pick a state to see its minimums.</p>
   </div>
   <div class="list rv">
     <h3>Vehicles we insure</h3>
     <p>Passenger cars, SUVs and EVs used for rideshare and other for-hire work.</p>
-    <h3>Required limits by state</h3>
-    <table class='ltab'><thead><tr><th scope='col'>State</th><th scope='col'>Rideshare, app on</th><th scope='col'>Rideshare, on a trip</th><th scope='col'>For-hire (taxi, limo)</th></tr></thead><tbody><tr><th scope='row' data-l='State'>Florida</th><td data-l='Rideshare, app on'>$50K / $100K / $25K</td><td data-l='Rideshare, on a trip'>$1M</td><td data-l='For-hire (taxi, limo)'>$125K / $250K / $50K</td></tr><tr><th scope='row' data-l='State'>Tennessee</th><td data-l='Rideshare, app on'>$50K / $100K / $25K</td><td data-l='Rideshare, on a trip'>$1M</td><td data-l='For-hire (taxi, limo)'>Set locally</td></tr><tr><th scope='row' data-l='State'>Maryland</th><td data-l='Rideshare, app on'>$50K / $100K / $25K</td><td data-l='Rideshare, on a trip'>$50K / $100K / $25K</td><td data-l='For-hire (taxi, limo)'>$50K / $100K / $20K</td></tr><tr><th scope='row' data-l='State'>Texas</th><td data-l='Rideshare, app on'>$50K / $100K / $25K</td><td data-l='Rideshare, on a trip'>$1M</td><td data-l='For-hire (taxi, limo)'>Set locally</td></tr></tbody></table>
+    <h3>State minimums</h3>
+    <div class='spanels' aria-live='polite'><div class='spanel on' data-s='0'><p class='sname'>Florida</p><dl><div><dt>Rideshare, app on</dt><dd>$50K / $100K / $25K</dd></div><div><dt>Rideshare, on a trip</dt><dd>$1M</dd></div><div><dt>For-hire (taxi, limo)</dt><dd>$125K / $250K / $50K</dd></div></dl></div><div class='spanel' data-s='1'><p class='sname'>Tennessee</p><dl><div><dt>Rideshare, app on</dt><dd>$50K / $100K / $25K</dd></div><div><dt>Rideshare, on a trip</dt><dd>$1M</dd></div><div><dt>For-hire (taxi, limo)</dt><dd>Set locally</dd></div></dl></div><div class='spanel' data-s='2'><p class='sname'>Maryland</p><dl><div><dt>Rideshare, app on</dt><dd>$50K / $100K / $25K</dd></div><div><dt>Rideshare, on a trip</dt><dd>$50K / $100K / $25K</dd></div><div><dt>For-hire (taxi, limo)</dt><dd>$50K / $100K / $20K</dd></div></dl></div><div class='spanel' data-s='3'><p class='sname'>Texas</p><dl><div><dt>Rideshare, app on</dt><dd>$50K / $100K / $25K</dd></div><div><dt>Rideshare, on a trip</dt><dd>$1M</dd></div><div><dt>For-hire (taxi, limo)</dt><dd>Set locally</dd></div></dl></div></div>
     <p class="sm">Per person / per accident / property damage. State legal minimums for passenger cars, checked December 2026.</p>
   </div>
 </div></section>
@@ -162,6 +163,12 @@ var nio = new IntersectionObserver(function (es) { es.forEach(function (x) {
     el.textContent = v.toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); })(t0);
 }); }, {threshold: .6});
 document.querySelectorAll('[data-n]').forEach(function (n) { nio.observe(n); });
+var chips = document.querySelectorAll('.chips button');
+function pickState(b) {
+  chips.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('.spanel').forEach(function (p) { p.classList.toggle('on', p.dataset.s === b.dataset.s); });
+}
+chips.forEach(function (b) { ['mouseenter', 'focus', 'click'].forEach(function (ev) { b.addEventListener(ev, function () { pickState(b); }); }); });
 var qz = document.getElementById('qzip'), zp = new URLSearchParams(location.search).get('zip');
 if (qz && zp && /^[0-9]{5}$/.test(zp)) qz.value = zp;
 document.querySelectorAll('.rv').forEach(function (n) { io.observe(n); });
